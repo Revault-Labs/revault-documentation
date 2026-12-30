@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 <div align="center">
 </div>
 
@@ -19,4 +18,3 @@ This contains everything you need to run your app locally.
 =======
 # revault-documentation
 Official documentation for REVAULT — Post-Quantum Blockchain Infrastructure.
->>>>>>> origin/main
