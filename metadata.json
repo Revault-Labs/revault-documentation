@@ -1,0 +1,6 @@
+{
+  "name": "REVAULT Documentation",
+  "description": "Official technical documentation for REVAULT — Post-Quantum Blockchain Infrastructure.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

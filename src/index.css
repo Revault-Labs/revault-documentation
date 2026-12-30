@@ -1,0 +1,290 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+/* ==========================================================================
+   REVAULT Design System — Light "Blueprint" & Dark "Viewport" Tokens
+   Matches the attached Designui specification exactly.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --bg: #f2f1ee;
+  --bg-raised: #faf9f7;
+  --bg-sunken: #e9e8e4;
+  --ink: #101014;
+  --ink-strong: #000000;
+  --muted: rgba(16, 16, 20, 0.62);
+  --faint: rgba(16, 16, 20, 0.42);
+  --line: rgba(16, 16, 20, 0.16);
+  --line-strong: rgba(16, 16, 20, 0.40);
+  --accent: #2d81ff;
+  --accent-ink: #1659c4;
+  --invert-bg: #101014;
+  --invert-fg: #f2f1ee;
+  --danger: #b3261e;
+  --scanline: rgba(16, 16, 20, 0.03);
+}
+
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+  --bg: #121316;
+  --bg-raised: #101014;
+  --bg-sunken: #060607;
+  --ink: #f2f1ee;
+  --ink-strong: #ffffff;
+  --muted: rgba(242, 241, 238, 0.60);
+  --faint: rgba(242, 241, 238, 0.38);
+  --line: rgba(242, 241, 238, 0.15);
+  --line-strong: rgba(242, 241, 238, 0.40);
+  --accent: #2d81ff;
+  --accent-ink: #74aaff;
+  --invert-bg: #ffffff;
+  --invert-fg: #0b0b0c;
+  --danger: #ff6259;
+  --scanline: rgba(255, 255, 255, 0.025);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121316;
+    --bg-raised: #101014;
+    --bg-sunken: #060607;
+    --ink: #f2f1ee;
+    --ink-strong: #ffffff;
+    --muted: rgba(242, 241, 238, 0.60);
+    --faint: rgba(242, 241, 238, 0.38);
+    --line: rgba(242, 241, 238, 0.15);
+    --line-strong: rgba(242, 241, 238, 0.40);
+    --accent: #2d81ff;
+    --accent-ink: #74aaff;
+    --invert-bg: #ffffff;
+    --invert-fg: #0b0b0c;
+    --danger: #ff6259;
+    --scanline: rgba(255, 255, 255, 0.025);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-ink: var(--ink);
+  --color-ink-strong: var(--ink-strong);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-invert-bg: var(--invert-bg);
+  --color-invert-fg: var(--invert-fg);
+  --color-danger: var(--danger);
+
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Square hard-edged architectural language */
+  --radius-*: initial;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, fill 0.4s ease, stroke 0.4s ease !important;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--invert-bg);
+    color: var(--invert-fg);
+  }
+}
+
+/* Display typography rule from Designui spec */
+.font-display {
+  font-family: var(--font-display);
+  font-stretch: 118%;
+  font-weight: 620;
+}
+
+/* Serif emphasis accent word */
+.font-serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Mono HUD / section index label */
+.hud-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Invert hover block transition */
+.invert-block {
+  transition: background-color 120ms linear, color 120ms linear, border-color 120ms linear;
+}
+
+.invert-block:hover {
+  background-color: var(--invert-bg);
+  color: var(--invert-fg);
+  border-color: var(--invert-bg);
+}
+
+/* Subtle architectural blueprint grid backdrop */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--scanline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--scanline) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Custom restrained scrollbars for sidebars and tables */
+.docs-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.docs-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.docs-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.docs-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--line);
+}
+
+.docs-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--line-strong);
+}
+
+/* Scroll margin for sticky 48px nav + subtle breathing room */
+[data-doc-anchor] {
+  scroll-margin-top: 4.75rem;
+}
+
+/* Dark mode optical legibility adjustment for body copy */
+[data-theme="dark"] .doc-prose p,
+[data-theme="dark"] .doc-prose li,
+.dark .doc-prose p,
+.dark .doc-prose li {
+  letter-spacing: 0.008em;
+}
+
+/* Editorial prose sizing matching Designui article-content */
+.doc-prose p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .doc-prose p {
+    font-size: 1.03125rem;
+  }
+}
+
+.doc-prose strong {
+  color: var(--ink-strong);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print / PDF export rules */
+@media print {
+  :root,
+  [data-theme="dark"],
+  .dark {
+    color-scheme: light !important;
+    --bg: #ffffff !important;
+    --bg-raised: #ffffff !important;
+    --bg-sunken: #f5f5f3 !important;
+    --ink: #101014 !important;
+    --ink-strong: #000000 !important;
+    --muted: #45454b !important;
+    --faint: #66666e !important;
+    --line: rgba(16, 16, 20, 0.22) !important;
+    --line-strong: rgba(16, 16, 20, 0.45) !important;
+    --accent-ink: #1659c4 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body,
+  #main {
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  figure,
+  table,
+  aside[role="complementary"],
+  article section > div {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .docs-scroll {
+    overflow: visible !important;
+  }
+
+  table {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  a[href^="http"]::after {
+    content: "";
+  }
+}
